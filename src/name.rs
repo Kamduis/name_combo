@@ -468,7 +468,7 @@ impl Names {
 	/// Returns the full surname including all predicates. Bsp. "von Würzinger".
 	pub fn surname_full( &self ) -> Option<String> {
 		let res = match &self.predicate {
-			Some( x ) => format!( "{} {}", x, &self.surname.as_ref()? ),
+			Some( x ) => format!( "{} {}", x, self.surname.as_ref()? ),
 			None => self.surname.clone()?,
 		};
 
